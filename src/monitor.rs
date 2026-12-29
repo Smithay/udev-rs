@@ -308,12 +308,7 @@ impl Deref for Event {
 impl Event {
     /// Returns the `EventType` corresponding to this event.
     pub fn event_type(&self) -> EventType {
-        let value = match self.device.property_value("ACTION") {
-            Some(s) => s.to_str(),
-            None => None,
-        };
-
-        match value {
+        match self.device.action().and_then(OsStr::to_str) {
             Some("add") => EventType::Add,
             Some("change") => EventType::Change,
             Some("remove") => EventType::Remove,
